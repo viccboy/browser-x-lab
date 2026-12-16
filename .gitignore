@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Compiled binaries
+range_model
+
+# Local server and report storage
+server.py
+reports/
+reports/*.json
+
+# Archives
+*.zip
+
+# Local environment
+.env
+.env.*

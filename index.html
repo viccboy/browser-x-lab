@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Browser X-Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">CHROMIUM SECURITY RESEARCH</div>
+  <h1>Browser X-Lab</h1>
+  <p>Hybrid research dashboard · deterministic experiments · local-only</p>
+</header>
+<main>
+  <section class="stats">
+    <article><span class="muted">Research target</span><strong>Chromium</strong></article>
+    <article><span class="muted">Active experiment</span><strong>Sparse range provenance</strong></article>
+    <article><span class="muted">Execution mode</span><strong>Local simulation</strong></article>
+  </section>
+  <section class="panel">
+    <div class="section-head">
+      <div><div class="eyebrow">EXPERIMENT 001</div><h2>Sparse Cache Provenance</h2></div>
+      <span class="pill">READY</span>
+    </div>
+    <p>Model two byte ranges fetched from different synthetic endpoints. Compare a single
+    response-level endpoint against per-range provenance and test interval invariants.</p>
+    <div class="actions">
+      <a class="button" href="experiments/sparse-range.html">Open experiment</a>
+      <button id="runQuick">Run quick baseline</button>
+    </div>
+    <pre id="quickOutput" class="output">Waiting for baseline…</pre>
+  </section>
+  <section class="panel">
+    <h2>Research workflow</h2>
+    <ol>
+      <li>Run deterministic model cases and save the JSON report.</li>
+      <li>Reproduce a source-backed candidate in Chromium's matching C++ test fixture.</li>
+      <li>Connect browser-level LNA behavior only after cache behavior is demonstrated.</li>
+      <li>Classify outcomes as confirmed, disproven, or unresolved.</li>
+    </ol>
+  </section>
+  <section class="panel note">
+    <strong>Important:</strong> This webpage cannot inspect Chromium's internal cache metadata,
+    network stack or permission decisions. It tests our model, not Chromium itself.
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

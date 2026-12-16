@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sparse Range Provenance · Browser X-Lab</title><link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="top"><div class="eyebrow">EXPERIMENT 001</div><h1>Sparse Range Provenance</h1>
+<p>Deterministic interval and metadata-policy experiment. No external requests.</p></header>
+<main>
+<section class="panel">
+<h2>Scenario</h2>
+<p>Two transactions contribute disjoint byte ranges from different synthetic endpoints.
+The model checks coverage, overlap and provenance consistency.</p>
+<div class="stats">
+<article><span class="muted">Range A</span><strong>40–49 · E0 public</strong></article>
+<article><span class="muted">Range B</span><strong>30–39 · E1 local</strong></article>
+<article><span class="muted">Expected coverage</span><strong>30–49</strong></article>
+</div>
+<div class="actions"><button id="run">Run baseline</button><button id="mutate">Run adversarial cases</button><button id="save">Save JSON report</button></div>
+<pre id="result" class="output">Choose a test.</pre>
+</section>
+<section class="panel"><h2>Test invariants</h2>
+<ul>
+<li>Every interval has start ≤ end.</li><li>Sorted, disjoint intervals have no accidental overlap.</li>
+<li>Coverage calculation does not overflow its supported integer domain.</li>
+<li>Per-segment provenance is retained independently of response-level metadata.</li>
+<li>Any lossy metadata policy is explicitly reported, not treated as a browser bypass.</li>
+</ul></section>
+<section class="panel"><a class="button" href="../index.html">Back to dashboard</a></section>
+</main><script src="sparse-range.js"></script>
+</body></html>
